@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Ather — SEO Strategist & Content Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060606;
+    --fg: #eae6df;
+    --accent: #c9a84c;
+    --accent2: #e07a4a;
+    --muted: #7a756d;
+    --card: #0f0e0d;
+    --border: #1f1d1b;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(24px);
+    background: rgba(6,6,6,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--fg);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo em { color: var(--accent); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    padding: 0.5rem 1.4rem;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--fg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(224,122,74,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    flex-wrap: wrap;
+  }
+
+  .stat-item .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--fg);
+    line-height: 1;
+  }
+  .stat-item .stat-num span { color: var(--accent); }
+
+  .stat-item .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; position: relative; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ABOUT */
+  .about { max-width: 1200px; margin: 0 auto; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    color: rgba(234,230,223,0.8);
+    line-height: 1.9;
+  }
+  .about-text p + p { margin-top: 1.2rem; }
+
+  .about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .detail-card:hover { border-color: var(--accent); }
+
+  .detail-card .dc-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .detail-card .dc-value {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--fg);
+  }
+
+  /* EXPERIENCE */
+  .experience { max-width: 1200px; margin: 0 auto; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--fg);
+    line-height: 1.2;
+  }
+  .exp-company a {
+    color: var(--fg);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .exp-company a:hover { color: var(--accent); }
+
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 0.4rem;
+    font-weight: 400;
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 0.6rem;
+  }
+
+  .exp-body p {
+    color: rgba(234,230,223,0.75);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .exp-tag {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.75rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--accent);
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .exp-wins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+
+  .win-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .win-num {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .win-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .blog-link-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding: 0.45rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .blog-link-box:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--accent);
+  }
+
+  /* SKILLS */
+  .skills { max-width: 1200px; margin: 0 auto; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .skill-card .sk-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .skill-list {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .skill-list li {
+    font-size: 0.78rem;
+    color: rgba(234,230,223,0.7);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .skill-list li::before {
+    content: '\2192';
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .tools-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 3rem;
+    justify-content: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tool-badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.55rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--fg);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .tool-badge:hover {
+    border-color: var(--accent);
+    background: rgba(201,168,76,0.06);
+    color: var(--accent);
+  }
+
+  /* EDUCATION */
+  .education { max-width: 1200px; margin: 0 auto; }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-card .edu-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .edu-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-top: 0.6rem;
+  }
+
+  .edu-card .edu-school {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .certs {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 0.8rem;
+    color: var(--fg);
+    transition: border-color 0.3s;
+  }
+  .cert-badge:hover { border-color: var(--accent); }
+  .cert-badge .cert-from {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* CONTACT */
+  .contact {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 8rem 3rem;
+  }
+
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    background: rgba(201,168,76,0.06);
+    color: var(--accent);
+  }
+
+  .contact-link svg {
+    width: 16px; height: 16px;
+    stroke: currentColor; fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0.4;
+  }
+  .marquee-item span { color: var(--accent); margin: 0 1.5rem; opacity: 0.3; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .mobile-toggle svg { width: 22px; height: 22px; stroke: var(--fg); fill: none; stroke-width: 1.5; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .mobile-toggle { display: block; }
+    .mobile-menu-open .nav-links {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(6,6,6,0.95);
+      backdrop-filter: blur(24px);
+      padding: 2rem;
+      gap: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu-open .nav-cta {
+      display: inline-block;
+      position: absolute;
+      top: calc(100% + 120px);
+      left: 2rem;
+    }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .exp-wins { grid-template-columns: 1fr; }
+    .contact { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="logo">Ather<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <button class="mobile-toggle" onclick="document.getElementById('navbar').classList.toggle('mobile-menu-open')">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">SEO Strategist · Content Architect · Growth Driver</div>
+  <h1>Muhammad <em>Ather</em></h1>
+  <p class="hero-sub">I build content systems that rank, convert, and scale — 677K clicks, 27M impressions, and 541K organic users in a single year. Five years turning SEO strategy into measurable revenue across eCommerce, B2B SaaS, cybersecurity, and fintech.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">677<span>K</span></div>
+      <div class="stat-label">Clicks Generated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">27<span>M</span></div>
+      <div class="stat-label">Impressions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">541<span>K</span></div>
+      <div class="stat-label">Organic Users</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span>×</span></div>
+      <div class="stat-label">GMV Growth</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">300<span>+</span></div>
+      <div class="stat-label">Page-One Blogs</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Content Strategy <span>◆</span> SEO Architecture <span>◆</span> AEO & GEO <span>◆</span> Landing Pages <span>◆</span> Topic Clusters <span>◆</span> Brand Voice <span>◆</span> Technical SEO <span>◆</span> Link Building <span>◆</span> Conversion Copy <span>◆</span> AI Search Optimization</div>
+    <div class="marquee-item">Content Strategy <span>◆</span> SEO Architecture <span>◆</span> AEO & GEO <span>◆</span> Landing Pages <span>◆</span> Topic Clusters <span>◆</span> Brand Voice <span>◆</span> Technical SEO <span>◆</span> Link Building <span>◆</span> Conversion Copy <span>◆</span> AI Search Optimization</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="section-label fade-in">01 — About</div>
+    <h2 class="section-title fade-in">Content that ranks.<br><em>Strategy that scales.</em></h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>I'm a content marketer and SEO strategist based in Karachi, Pakistan. Over five years I've shipped blogs, landing pages, email copy, push notifications, and full brand narratives across eCommerce, AI/SaaS, cybersecurity, and fintech — always with a search-first, conversion-focused lens.</p>
+        <p>My work isn't just about writing — it's about building content systems from zero. I design topic clusters, plan editorial calendars, structure sites for crawlability, and optimize for both traditional search engines and the new generation of AI answer engines like ChatGPT, Perplexity, and Google AI Overviews.</p>
+        <p>I've taken products from no online presence to thousands of monthly organic users, secured AI Overview placements within 90 days of launch, and produced 300+ articles that consistently rank on page one.</p>
+      </div>
+      <div class="about-details fade-in">
+        <div class="detail-card">
+          <div class="dc-label">Location</div>
+          <div class="dc-value">Karachi, Pakistan</div>
+        </div>
+        <div class="detail-card">
+          <div class="dc-label">Experience</div>
+          <div class="dc-value">5+ Years</div>
+        </div>
+        <div class="detail-card">
+          <div class="dc-label">Education</div>
+          <div class="dc-value">MBA, Marketing</div>
+        </div>
+        <div class="detail-card">
+          <div class="dc-label">Languages</div>
+          <div class="dc-value">English · Urdu</div>
+        </div>
+        <div class="detail-card">
+          <div class="dc-label">Focus</div>
+          <div class="dc-value">SEO & Content</div>
+        </div>
+        <div class="detail-card">
+          <div class="dc-label">Industries</div>
+          <div class="dc-value">SaaS · eComm · Fintech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience">
+    <div class="section-label fade-in">02 — Experience</div>
+    <h2 class="section-title fade-in">Where I've <em>built</em> & <em>grown</em></h2>
+
+    <!-- Articos -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://www.articos.com" target="_blank">Articos.com</a></div>
+        <div class="exp-role">Content Strategist & SEO Lead</div>
+        <div class="exp-period">Jan 2025 — Present · Gaditek / Disrupt.com</div>
+        <a href="https://www.articos.com/blog/author/ather" target="_blank" class="blog-link-box">View My Articles ↗</a>
+      </div>
+      <div class="exp-body">
+        <p>Leading content operations for an AI-powered research platform. Built content strategy from zero — defined brand voice, topic clusters, content architecture, and editorial calendars forecasted at 50K+ monthly organic visits within 12 months.</p>
+        <p>Secured Google AI Overview placements and ChatGPT citations within 3 months of launch by structuring content for LLM-targeted queries across Perplexity, ChatGPT, and Google AI Mode.</p>
+        <div class="exp-wins">
+          <div class="win-item"><div class="win-num">1K+</div><div class="win-desc">Monthly organic users in 90 days</div></div>
+          <div class="win-item"><div class="win-num">90-day</div><div class="win-desc">Google AI Overview placement</div></div>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Content Strategy</span>
+          <span class="exp-tag">SEO</span>
+          <span class="exp-tag">AEO/GEO</span>
+          <span class="exp-tag">Long-Form Writing</span>
+          <span class="exp-tag">Content Repurposing</span>
+          <span class="exp-tag">Landing Pages</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zamanat -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://zamanathq.com" target="_blank">ZamanatHQ.com</a></div>
+        <div class="exp-role">Content Strategist & Copywriter</div>
+        <div class="exp-period">Jan 2025 — Present · Gaditek / Disrupt.com</div>
+      </div>
+      <div class="exp-body">
+        <p>Authored full homepage and landing page copy for a Shariah-aligned tokenization fintech product. Set brand voice and conversion narrative from scratch for a pre-launch product. Designed content page flows and information architecture in Miro, presenting strategic plans to C-suite leadership.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Content Strategy</span>
+          <span class="exp-tag">Website Copy</span>
+          <span class="exp-tag">Landing Pages</span>
+          <span class="exp-tag">Brand Voice</span>
+          <span class="exp-tag">Fintech</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vettio -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://vettio.com" target="_blank">Vettio.com</a></div>
+        <div class="exp-role">Content & SEO Strategist</div>
+        <div class="exp-period">Gaditek / Disrupt.com</div>
+      </div>
+      <div class="exp-body">
+        <p>Developed content strategy and SEO strategy from the ground up. Produced targeted content to drive organic growth and establish search visibility in the product's market.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Content Strategy</span>
+          <span class="exp-tag">SEO Strategy</span>
+          <span class="exp-tag">Writing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Relve -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://relvehq.com" target="_blank">RelveHQ.com</a></div>
+        <div class="exp-role">Content & SEO Strategist</div>
+        <div class="exp-period">Gaditek / Disrupt.com</div>
+      </div>
+      <div class="exp-body">
+        <p>Built content and SEO strategies to establish organic presence, define editorial direction, and create high-quality content aligned with search intent and business goals.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Content Strategy</span>
+          <span class="exp-tag">SEO Strategy</span>
+          <span class="exp-tag">Writing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zignaly -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://zignaly.com" target="_blank">Zignaly.com</a></div>
+        <div class="exp-role">Content Writer</div>
+        <div class="exp-period">Gaditek / Disrupt.com</div>
+      </div>
+      <div class="exp-body">
+        <p>Produced SEO-optimized content for a crypto social trading platform, aligning content with user intent and market positioning in the Web3 space.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Content Writing</span>
+          <span class="exp-tag">Crypto / Web3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Savyour -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company"><a href="https://savyour.com" target="_blank">Savyour.com</a></div>
+        <div class="exp-role">SEO Executive & Content Writer</div>
+        <div class="exp-period">Dec 2022 — Dec 2024 · Gaditek / Disrupt.com</div>
+      </div>
+      <div class="exp-body">
+        <p>The role where the numbers were made. Drove the full content engine for a leading eCommerce cashback marketplace — from keyword research and content production to on-page optimization and technical SEO audits.</p>
+        <p>Published 300+ SEO-optimized blogs, wrote brand narratives for 50+ partner brands, created push notification copy with above-benchmark open rates, and trained in-house writers on Helpful Content standards.</p>
+        <div class="exp-wins">
+          <div class="win-item"><div class="win-num">677K</div><div class="win-desc">Clicks in 2024</div></div>
+          <div class="win-item"><div class="win-num">27M</div><div class="win-desc">Impressions in 2024</div></div>
+          <div class="win-item"><div class="win-num">541K</div><div class="win-desc">Organic active users</div></div>
+          <div class="win-item"><div class="win-num">3×</div><div class="win-desc">GMV growth</div></div>
+          <div class="win-item"><div class="win-num">0→30K</div><div class="win-desc">Category from zero</div></div>
+          <div class="win-item"><div class="win-num">2.6×</div><div class="win-desc">Total traffic growth</div></div>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">SEO</span>
+          <span class="exp-tag">Content Writing</span>
+          <span class="exp-tag">Technical SEO</span>
+          <span class="exp-tag">Link Building</span>
+          <span class="exp-tag">Brand Narratives</span>
+          <span class="exp-tag">Push Notifications</span>
+          <span class="exp-tag">GA4 / GSC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MM Communications -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-company">MM Communications</div>
+        <div class="exp-role">SEO Content Writer</div>
+        <div class="exp-period">Apr 2021 — Jun 2022 · Karachi</div>
+      </div>
+      <div class="exp-body">
+        <p>Grew newly launched client websites with month-over-month organic traffic gains across multiple industries. Produced SEO blogs, ad copy, and social content under tight deadlines while delivering monthly performance reports.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SEO Content</span>
+          <span class="exp-tag">Ad Copy</span>
+          <span class="exp-tag">Multi-Industry</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills">
+    <div class="section-label fade-in">03 — Skills</div>
+    <h2 class="section-title fade-in">What I <em>bring</em></h2>
+
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#9998;</div>
+        <h3>Content Creation</h3>
+        <p>From 5,000-word pillar guides to punchy push notification copy — every word earns its place.</p>
+        <ul class="skill-list">
+          <li>Long-Form SEO Blogs</li>
+          <li>Landing Page & Website Copy</li>
+          <li>Product Reviews & Buying Guides</li>
+          <li>Comparison & Alternative Pages</li>
+          <li>Brand Narratives & Voice</li>
+          <li>Email & Push Notification Copy</li>
+          <li>UX Writing</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#9672;</div>
+        <h3>Content Strategy</h3>
+        <p>Building content systems that compound — not just pages, but architectures that scale.</p>
+        <ul class="skill-list">
+          <li>Content Roadmapping</li>
+          <li>Topic Clusters & Pillars</li>
+          <li>Editorial Calendar Management</li>
+          <li>Search Intent Analysis</li>
+          <li>Competitor & Gap Analysis</li>
+          <li>CTR Optimization</li>
+          <li>Content Architecture (Miro)</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#9881;</div>
+        <h3>SEO & Technical</h3>
+        <p>The engine behind the content — from schema markup to Core Web Vitals.</p>
+        <ul class="skill-list">
+          <li>On-Page SEO</li>
+          <li>Technical SEO & Audits</li>
+          <li>Schema & Structured Data</li>
+          <li>Internal Linking Architecture</li>
+          <li>Sitemaps & Robots.txt</li>
+          <li>Core Web Vitals</li>
+          <li>Link Building & Digital PR</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#9883;</div>
+        <h3>AI Search Optimization</h3>
+        <p>The next frontier — optimizing for AI answer engines, not just traditional SERPs.</p>
+        <ul class="skill-list">
+          <li>Answer Engine Optimization (AEO)</li>
+          <li>Generative Engine Optimization (GEO)</li>
+          <li>LLM Visibility Strategy</li>
+          <li>Google AI Overview Targeting</li>
+          <li>FAQ-Rich / Answer-First Content</li>
+          <li>Featured Snippet Acquisition</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#9707;</div>
+        <h3>Analytics & Reporting</h3>
+        <p>Every strategy is backed by data. Every result is tracked and reported.</p>
+        <ul class="skill-list">
+          <li>Google Analytics 4</li>
+          <li>Google Search Console</li>
+          <li>SEO Forecasting</li>
+          <li>Performance Reporting</li>
+          <li>Crawl Error Resolution</li>
+          <li>Redirect Management</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="sk-icon">&#8644;</div>
+        <h3>Collaboration</h3>
+        <p>Content doesn't exist in a vacuum — I work cross-functionally to ship at scale.</p>
+        <ul class="skill-list">
+          <li>Cross-Functional (Eng, UX, Marketing)</li>
+          <li>C-Suite Presentations</li>
+          <li>Writer Training & Mentoring</li>
+          <li>CMS Selection & Integration</li>
+          <li>Multi-Account Management</li>
+          <li>10-15 Pieces/Month Delivery</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-strip fade-in">
+      <div class="tool-badge">Ahrefs</div>
+      <div class="tool-badge">SEMrush</div>
+      <div class="tool-badge">Screaming Frog</div>
+      <div class="tool-badge">Google Analytics 4</div>
+      <div class="tool-badge">Google Search Console</div>
+      <div class="tool-badge">Surfer SEO</div>
+      <div class="tool-badge">Clearscope</div>
+      <div class="tool-badge">WordPress</div>
+      <div class="tool-badge">Notion</div>
+      <div class="tool-badge">Miro</div>
+      <div class="tool-badge">Grammarly</div>
+      <div class="tool-badge">Hemingway</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="education">
+    <div class="section-label fade-in">04 — Education & Certifications</div>
+    <h2 class="section-title fade-in">The <em>foundation</em></h2>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-year">2023 — 2024</div>
+        <h3>MBA — Marketing</h3>
+        <div class="edu-school">Iqra University, Karachi</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2018 — 2022</div>
+        <h3>BBA</h3>
+        <div class="edu-school">Iqra University, Karachi</div>
+      </div>
+    </div>
+    <div class="certs fade-in">
+      <div class="cert-badge">
+        <div>
+          <div>Technical Content Marketing Mini-Degree</div>
+          <div class="cert-from">CXL Institute</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div>
+          <div>SEO Certification</div>
+          <div class="cert-from">HubSpot Academy</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div>
+          <div>Digital Marketing Certification</div>
+          <div class="cert-from">DigiSkills</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact">
+    <div class="section-label fade-in">05 — Contact</div>
+    <h2 class="contact-heading fade-in">Let's build<br>something <em>remarkable</em></h2>
+    <p class="contact-sub fade-in">Open to senior content & SEO roles, consulting, and freelance projects in B2B SaaS, eCommerce, fintech, and cybersecurity.</p>
+    <div class="contact-links fade-in">
+      <a href="mailto:atheraslam1999@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        atheraslam1999@gmail.com
+      </a>
+      <a href="tel:+923120101502" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +92 312 0101502
+      </a>
+      <a href="https://www.articos.com/blog/author/ather" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Published Work
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2025 Muhammad Ather. Karachi, Pakistan.</span>
+  <span>Built with precision.</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navbar').classList.remove('mobile-menu-open');
+    });
+  });
+</script>
+
+</body>
+</html>
